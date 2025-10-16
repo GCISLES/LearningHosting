@@ -1,0 +1,269 @@
+:root{
+    --main-radius: 10px;
+    --main-padding: 5px;
+    --darkGray: #232323;
+    --gray: #2E2E2E;
+    --offWhite: #F9F6EE;
+    --lightGray: #C7C7C7;
+    --lightPurple: #7f4aa4;
+    --mauve: #c598af;
+    --gold: #D4AF37;
+    --amber: #fbb80f;
+}
+
+body{
+    background-color: var(--darkGray);
+}
+
+#Container{
+    display: grid;
+    height: 100vh;
+
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 0.2fr 1.8fr 1.5fr 0.2fr 1.5fr 1.0fr 1.0fr 0.2fr;
+    grid-gap: 5px;
+    grid-template-areas: 
+
+    "nav nav"
+    "main main"
+    "aboutPhoto aboutText"
+    "projectsHeader projectsHeader"
+    "mainProject mainProject"
+    "sideProject1 sideProject2"
+    "blogs blogs"
+    "footer footer"
+}
+
+.baseBox {
+    border-radius: var(--main-radius);
+    padding: var(--main-padding);
+}
+
+nav{
+    grid-area: nav;
+    background-color: var(--gray);
+    display: flex;
+    justify-content: space-between;
+}
+
+        .leftMenu {
+            display: flex;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: 50px;
+        }
+
+        .buttons {
+            margin-top: 22px;
+            margin-left: 10px;
+        }
+
+        .buttons a {
+            padding-right: 25px;
+            font-size: larger;
+            text-decoration: none;
+        }
+
+    .rightMenu a{
+        color: var(--mauve)
+    }
+    .leftMenu a{
+        color: var(--amber);
+    }
+
+main{
+    grid-area: main;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+main img{
+    border-radius: var(--main-radius);
+    height: 250px;
+    width: 100%;
+}
+
+#aboutPhoto{
+    grid-area: aboutPhoto;
+    text-align: center;
+    color: var(--amber);
+    font-size: larger;
+    border: 2px, solid, var(--lightPurple);
+    background-color: var(--darkGray);
+}
+
+#name{
+    font-size:xx-large;
+    font-weight:bold;
+}
+
+#aboutPhoto img{
+    width: 400px;
+    height: 400px;
+}
+
+#aboutText{
+    grid-area: aboutText;
+    color: var(--lightGray);
+    padding: var(--main-padding);
+    border-radius: var(--main-radius);
+    background-color: var(--gray);
+}
+
+#aboutText h1 {
+    text-align: center;
+    color: var(--mauve);
+}
+
+#ProjectsHeader {
+    grid-area: projectsHeader;
+    color: var(--mauve);
+}
+
+#mainProject{
+    grid-area: mainProject;
+    display: flex;
+    justify-content: center;
+    background-color: var(--darkGray);
+    color: var(--offWhite);
+    border: 1px, solid, var(--amber);
+}
+
+#mainProject img {
+    height: 250px;
+    width: 250px;
+    margin-right: 10px;
+    border-radius: var(--main-radius);
+}
+
+#mainProjLinks {
+    text-align: center;
+    margin-right: 10px;
+ }
+
+#mainProjLinks a {
+    text-decoration:none;
+    color: var(--amber);
+    font-size: larger;
+}
+
+#mainProjLinks h3 {
+    color: var(--offWhite);
+}
+
+
+        #sideProject1 img {
+            grid-area: sp1img;
+            height: 150px;
+            width: 150px;
+            margin-right: 10px;
+            margin-top: 15px;
+            border-radius: var(--main-radius);
+        }
+
+        #sideProject2 img {
+            grid-area: sp2img;
+            height: 150px;
+            width: 150px;
+            margin-right: 10px;
+            margin-top: 15px;
+            border-radius: var(--main-radius);
+        }
+
+        #sideProject1 a {
+            grid-area: sp1a;
+            text-decoration: none;
+            color: var(--amber);
+            font-weight: bold;
+            font-size: large;
+        }
+
+        
+        #sideProject2 a {
+            grid-area: sp1a;
+            text-decoration: none;
+            color: var(--amber);
+            font-weight: bold;
+            font-size: large;
+        }
+
+        #sideProject1 p {
+            grid-area: sp1p;
+        }
+
+        
+        #sideProject2 p {
+            grid-area: sp2p;
+        }
+
+#sideProject1{
+    grid-area: sideProject1;
+    display: grid;
+        grid-template-areas: 
+
+        "sp1img sp1p"
+        "sp1img sp1p"
+        "sp1a sp1p"
+
+        ;
+    color: var(--lightGray);
+    background-color: var(--gray);
+    border: 1px, solid, var(--darkGray);
+}
+
+#sideProject2{
+    grid-area: sideProject2;
+    display: grid;
+        grid-template-areas: 
+
+        "sp2img sp2p"
+        "sp2img sp2p"
+        "sp2a sp2p"
+        
+        ;
+    color: var(--lightGray);
+    background-color: var(--gray);
+    border: 1px, solid, var(--darkGray);
+}
+
+#blogs{
+    grid-area: blogs;
+    color: var(--mauve);
+}
+        
+        #blogs p {
+            color: var(--lightGray);
+        }
+
+        #readMore {
+            display: inline;
+            color: var(--amber);
+        }
+
+footer{
+    grid-area: footer;
+}
+
+@media only screen and (max-width: 500px){
+    #Container{
+        display: grid;
+        height: 100vh;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: 0.2fr 1.8fr 1.5fr 1.5fr 1.0fr 1.0fr 0.2fr;
+        grid-gap: 5px;
+        grid-template-areas: 
+
+        "nav"
+        "main"
+        "aboutPhoto"
+        "aboutText"
+        "mainProject"
+        "sideProject1"
+        "sideProject2"
+        "blogs"
+        "footer"
+    }   
+}
